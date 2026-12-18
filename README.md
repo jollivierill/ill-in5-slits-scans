@@ -21,11 +21,14 @@ Requires Python ≥ 3.9 with Tkinter (included in conda/Miniforge and python.org
 installers; Debian/Ubuntu system Python: `sudo apt install python3-tk`).
 `numpy`, `h5py` and `matplotlib` are installed automatically.
 
-The repository is private: you need to be invited, and Git must be able to log
-in to GitHub (e.g. `gh auth login` then `gh auth setup-git`). Then:
-
 ```bash
 pip install git+https://github.com/jollivierill/ill-in5-slits-scans
+```
+
+without Git:
+
+```bash
+pip install https://github.com/jollivierill/ill-in5-slits-scans/archive/refs/heads/main.zip
 ```
 
 or from a clone (which also contains the example data):

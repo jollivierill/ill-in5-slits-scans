@@ -81,13 +81,17 @@ the same factor.
 * **Python 3.9 or newer**, with its **Tkinter** module (the graphical toolkit
   delivered with Python). Anaconda, Miniconda, Miniforge and the python.org
   installers all include it.
-* **Git**, to download the code from GitHub.
-* **Access to the GitHub repository**: the repository
-  `jollivierill/ill-in5-slits-scans` is private. Ask its owner to invite your
-  GitHub account, and accept the invitation (you receive an e-mail).
+* **Git** is useful (to download the code directly from GitHub) but not
+  required: section 3.4 also shows how to install without it.
 
+The repository, https://github.com/jollivierill/ill-in5-slits-scans, is
+**public**: no GitHub account or login is needed to install the tool.
 The other ingredients (`numpy`, `h5py`, `matplotlib`) are installed
 automatically.
+
+To check whether Git is installed, type `git --version` in a terminal. If it is
+not, install it from https://git-scm.com, or with conda:
+`conda install git`, or skip it and use the ZIP method below.
 
 ### 3.2 Check your Python
 
@@ -122,33 +126,24 @@ source ~/venvs/in5roi/bin/activate      # Windows: %USERPROFILE%\venvs\in5roi\Sc
 Remember to **activate the environment** (`conda activate in5roi` or the
 `source …/activate` line) each time you open a new terminal to use the tool.
 
-### 3.4 Let Git log in to GitHub
+### 3.4 Install the tool
 
-Because the repository is private, Git needs your GitHub credentials. The
-simplest way is the GitHub command-line tool [`gh`](https://cli.github.com/):
+Choose **one** of the three methods below (with your environment activated).
 
-```bash
-gh auth login        # answer: GitHub.com, HTTPS, log in with a web browser
-gh auth setup-git    # lets git (and pip) use this login
-```
-
-(Alternatives: an SSH key registered on GitHub, then use the `git+ssh://` URL
-below; or a *personal access token* typed as the password when Git asks.)
-
-### 3.5 Install the tool
+**A. Directly from GitHub** (needs Git), the quickest:
 
 ```bash
 pip install git+https://github.com/jollivierill/ill-in5-slits-scans
 ```
 
-or, with SSH:
+**B. Without Git**, from the ZIP archive that GitHub prepares:
 
 ```bash
-pip install git+ssh://git@github.com/jollivierill/ill-in5-slits-scans.git
+pip install https://github.com/jollivierill/ill-in5-slits-scans/archive/refs/heads/main.zip
 ```
 
-Alternatively, download (clone) the whole repository, which also gives you the
-example data used in the tutorial, and install from it:
+**C. From a copy of the whole repository**, which also gives you the example
+data used in the tutorial (section 4) and this documentation:
 
 ```bash
 git clone https://github.com/jollivierill/ill-in5-slits-scans.git
@@ -156,7 +151,11 @@ cd ill-in5-slits-scans
 pip install .
 ```
 
-### 3.6 Check the installation
+Without Git, you can get the same copy from the repository web page: green
+**Code** button ▸ **Download ZIP**, unpack it, open a terminal in the unpacked
+folder (`ill-in5-slits-scans-main`) and type `pip install .`
+
+### 3.5 Check the installation
 
 ```bash
 in5-roi --version
@@ -165,10 +164,12 @@ in5-roi --version
 should print `in5-roi 0.1.0` (or a later version). If the command is not
 found, see [`in5-roi: command not found`](#in5-roi-command-not-found).
 
-### 3.7 Update or uninstall
+### 3.6 Update or uninstall
 
 ```bash
 pip install --upgrade --force-reinstall git+https://github.com/jollivierill/ill-in5-slits-scans
+# or, without Git:
+pip install --upgrade --force-reinstall https://github.com/jollivierill/ill-in5-slits-scans/archive/refs/heads/main.zip
 pip uninstall ill-in5-slits-scans
 ```
 
@@ -178,8 +179,8 @@ pip uninstall ill-in5-slits-scans
 
 This tutorial uses the example file `data/278400.nxs` of the repository: a scan
 of the top slit (`SlitTop`) from 35 mm down to 11.5 mm in 48 steps, with a
-strong Bragg peak near 2θ = 71°. Clone the repository (section 3.5) to get it,
-or use one of your own scan files.
+strong Bragg peak near 2θ = 71°. To follow it, get a copy of the repository
+(section 3.4, method C), or use one of your own scan files.
 
 ### Step 1: start the program
 
@@ -531,11 +532,17 @@ Your Python has no Tkinter. On Debian/Ubuntu with the system Python:
 `sudo apt install python3-tk`; on Fedora: `sudo dnf install python3-tkinter`.
 Simpler: use a conda/Miniforge Python, which includes it.
 
-### pip asks for a password / `Repository not found` during installation
+### `Cannot find command 'git'` during installation
 
-The repository is private: check that you accepted the invitation, then run
-`gh auth login` and `gh auth setup-git` (section 3.4). With a personal access
-token, give the token, not your GitHub password.
+`pip install git+https://…` needs Git. Install Git (section 3.1), or use the
+ZIP method B of section 3.4, which does not need it.
+
+### The installation fails behind a proxy or without internet
+
+Download the ZIP archive of the repository on a computer with access
+(repository page ▸ **Code** ▸ **Download ZIP**), copy it, and run
+`pip install ill-in5-slits-scans-main.zip`. `numpy`, `h5py` and `matplotlib`
+must then already be installed, or be reachable by pip.
 
 ### I cannot draw a rectangle
 
