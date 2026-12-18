@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Local working files, not part of the repository
+helpfuncs.py
+prompt.md
+figures/
+*_roi.csv
