@@ -19,6 +19,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/jollivierill/ill-in5-slits-scans"
 Documentation = "https://github.com/jollivierill/ill-in5-slits-scans/blob/main/docs/user-guide.md"
+Changelog = "https://github.com/jollivierill/ill-in5-slits-scans/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 test = ["pytest"]

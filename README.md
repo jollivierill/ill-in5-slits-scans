@@ -126,6 +126,10 @@ pip install -e ".[test]"
 pytest
 ```
 
+## Changes
+
+See the [changelog](CHANGELOG.md).
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
